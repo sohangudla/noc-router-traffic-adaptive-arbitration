@@ -1,0 +1,98 @@
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/admin/Downloads/ALL PROJECTS REPORTS/fypp1/final/rtl/fifo_ce.v" into library work
+INFO: [VRFC 10-311] analyzing module fifo_ce
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/admin/Downloads/ALL PROJECTS REPORTS/fypp1/final/rtl/xy_route.v" into library work
+INFO: [VRFC 10-311] analyzing module xy_route
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/admin/Downloads/ALL PROJECTS REPORTS/fypp1/final/rtl/port_route.v" into library work
+INFO: [VRFC 10-311] analyzing module port_route
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/admin/Downloads/ALL PROJECTS REPORTS/fypp1/final/rtl/req_gen.v" into library work
+INFO: [VRFC 10-311] analyzing module req_gen
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/admin/Downloads/ALL PROJECTS REPORTS/fypp1/final/rtl/traffic_monitor.v" into library work
+INFO: [VRFC 10-311] analyzing module traffic_monitor
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/admin/Downloads/ALL PROJECTS REPORTS/fypp1/final/rtl/classifier.v" into library work
+INFO: [VRFC 10-311] analyzing module classifier
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/admin/Downloads/ALL PROJECTS REPORTS/fypp1/final/rtl/arb_rr.v" into library work
+INFO: [VRFC 10-311] analyzing module arb_rr
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/admin/Downloads/ALL PROJECTS REPORTS/fypp1/final/rtl/arb_occ.v" into library work
+INFO: [VRFC 10-311] analyzing module arb_occ
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/admin/Downloads/ALL PROJECTS REPORTS/fypp1/final/rtl/arb_age.v" into library work
+INFO: [VRFC 10-311] analyzing module arb_age
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/admin/Downloads/ALL PROJECTS REPORTS/fypp1/final/rtl/arb_select.v" into library work
+INFO: [VRFC 10-311] analyzing module arb_select
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/admin/Downloads/ALL PROJECTS REPORTS/fypp1/final/rtl/crossbar.v" into library work
+INFO: [VRFC 10-311] analyzing module crossbar
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/admin/Downloads/ALL PROJECTS REPORTS/fypp1/final/rtl/router_top.v" into library work
+INFO: [VRFC 10-311] analyzing module router_top
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/admin/Downloads/ALL PROJECTS REPORTS/fypp1/final/tb/tb_wormhole.v" into library work
+INFO: [VRFC 10-311] analyzing module tb_wormhole
+Vivado Simulator 2018.2
+Copyright 1986-1999, 2001-2018 Xilinx, Inc. All Rights Reserved.
+Running: C:/Xilinx/Vivado/2018.2/bin/unwrapped/win64.o/xelab.exe -debug typical tb_wormhole -s tb_wormhole_snap 
+Multi-threading is on. Using 14 slave threads.
+Starting static elaboration
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module work.fifo_ce_default
+Compiling module work.xy_route
+Compiling module work.port_route
+Compiling module work.req_gen
+Compiling module work.traffic_monitor(SCORE_PIPE=1)
+Compiling module work.classifier
+Compiling module work.arb_rr_default
+Compiling module work.arb_occ_default
+Compiling module work.arb_age_default
+Compiling module work.arb_select
+Compiling module work.crossbar
+Compiling module work.router_top_default
+Compiling module work.router_top(FORCE_RR=1)
+Compiling module work.tb_wormhole
+Built simulation snapshot tb_wormhole_snap
+
+****** Webtalk v2018.2 (64-bit)
+  **** SW Build 2258646 on Thu Jun 14 20:03:12 MDT 2018
+  **** IP Build 2256618 on Thu Jun 14 22:10:49 MDT 2018
+    ** Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.
+
+source C:/Users/admin/Downloads/ALL -notrace
+couldn't read file "C:/Users/admin/Downloads/ALL": permission denied
+INFO: [Common 17-206] Exiting Webtalk at Sat Nov  7 11:07:48 2026...
+
+****** xsim v2018.2 (64-bit)
+  **** SW Build 2258646 on Thu Jun 14 20:03:12 MDT 2018
+  **** IP Build 2256618 on Thu Jun 14 22:10:49 MDT 2018
+    ** Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.
+
+source xsim.dir/tb_wormhole_snap/xsim_script.tcl
+# xsim {tb_wormhole_snap} -autoloadwcfg -tclbatch {check_wormhole.tcl}
+Vivado Simulator 2018.2
+Time resolution is 1 ps
+source check_wormhole.tcl
+## log_wave /tb_wormhole/dut_a/clk
+## log_wave /tb_wormhole/dut_a/head_flat
+## log_wave /tb_wormhole/dut_a/head_valid
+## log_wave /tb_wormhole/dut_a/grant_any
+## log_wave /tb_wormhole/dut_a/traffic_class
+## log_wave /tb_wormhole/dut_a/resv
+## log_wave /tb_wormhole/dut_a/owner
+## log_wave /tb_wormhole/dut_a/out_valid
+## log_wave /tb_wormhole/dut_a/out_flit
+## log_wave /tb_wormhole/dut_a/proto_err
+## run all
+
+==========================================================
+  tb_wormhole : multi-flit packets, adaptive and baseline
+==========================================================
+  A (directed)  adaptive: 12 flits sent, 12 delivered, 0 packets incomplete
+  A (directed)  baseline: 12 flits sent, 12 delivered, 0 packets incomplete
+  B (random)   adaptive: 4466 flits sent, 4466 delivered, 0 packets incomplete
+  B (random)   baseline: 4466 flits sent, 4466 delivered, 0 packets incomplete
+
+==========================================================
+  checks run : 32148
+  errors     : 0
+  ==========  TEST PASSED  ==========
+==========================================================
+$finish called at time : 50615 ns : File "C:/Users/admin/Downloads/ALL PROJECTS REPORTS/fypp1/final/tb/tb_wormhole.v" Line 270
+## quit
+INFO: [Common 17-206] Exiting xsim at Sat Nov  7 11:07:57 2026...

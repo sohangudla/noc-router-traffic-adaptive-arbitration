@@ -1,0 +1,8 @@
+
+========== tb_port_route : wormhole lock ==========
+
+  checks run : 15
+  errors     : 0
+==========  TEST PASSED  ==========
+
+C:/Users/admin/Downloads/ALL PROJECTS REPORTS/fypp1/final/tb/tb_port_route.v:167: $finish called at 320000 (1ps)

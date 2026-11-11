@@ -1,0 +1,3 @@
+label=adaptive_noce directive=AltSpreadLogic_high FORCE_RR=0 USE_CE=0 period_ns=10.0 same_synth_netlist=1
+slice_luts=2158 ffs=387 slices=733
+wns_ns=-0.410 fmax_mhz=96.1 logic_levels=9 logic_ns=1.960 route_ns=8.161

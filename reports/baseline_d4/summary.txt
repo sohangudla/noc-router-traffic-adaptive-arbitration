@@ -1,0 +1,5 @@
+label=baseline_d4 FORCE_RR=1 USE_CE=1 part=xc7a35tcpg236-1 period_ns=10.0 mode=out_of_context stage=post_route defines=FIFO_DEPTH=4,PTR_W=2,CNT_W=3
+slice_luts=1151 lut_as_logic=1031 lutram=120 ffs=370 slices=325
+wns_ns=0.146 fmax_mhz=101.5 logic_levels=8 logic_ns=2.068 route_ns=7.635
+worst_path=gp[2].u_fifo/rptr_reg[1]/C -> gp[2].u_rt/lock_dir_reg[0]/D
+vectorless_total_power_w= (default activity, NOT a measurement)

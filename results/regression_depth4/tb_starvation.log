@@ -1,0 +1,15 @@
+
+==========================================================
+  tb_starvation : override under an adversarial pattern
+  TH_HIGH = 255  WAIT_PANIC = 200
+==========================================================
+  adaptive : Local flit injected cycle 41, delivered cycle 244 (wait 203)
+             cycles in MEDIUM while waiting 202, override fired 1
+  baseline : Local flit injected cycle 41, delivered cycle 45 (wait 4)
+
+==========================================================
+  checks run : 6
+  errors     : 0
+  ==========  TEST PASSED  ==========
+==========================================================
+C:/Users/admin/Downloads/ALL PROJECTS REPORTS/fypp1/final/tb/tb_starvation.v:148: $finish called at 6425000 (1ps)

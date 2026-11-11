@@ -1,0 +1,57 @@
+
+======================================================
+  tb_router_top : the complete router
+  router position = (1,1)
+======================================================
+
+  ONE FLIT : Local, addressed to (3,1)
+    flit       left by   at
+    ---------  -------   --------
+    f41aaaaa   E         45000
+
+   Our X is 1, the destination X is 3, so it must go east.
+
+  FOUR FLITS, FOUR DIFFERENT EXITS
+    flit       left by   at
+    ---------  -------   --------
+    dc000003   N         115000
+    d0000004   S         115000
+    f4000001   E         115000
+    c4000002   W         115000
+
+   Four transfers in one cycle, no waiting. This is why
+   the crossbar is five by five.
+
+  TWO INPUTS BOTH WANT EAST
+    flit       left by   at
+    ---------  -------   --------
+    f40000aa   E         205000
+    f40000bb   E         215000
+
+   The loser was not dropped. It waited and went next.
+
+  A FLIT ADDRESSED TO THIS ROUTER
+    flit       left by   at
+    ---------  -------   --------
+    d400cafe   L         315000
+
+  BACKPRESSURE : east link blocked, Local buffer filled
+      in_ready for Local = 0  - upstream must stop sending
+      flits held         = 7
+      after release      : 0 still held, 7 delivered
+
+  FLIT ACCOUNTING
+      accepted by router : 15
+      delivered          : 15
+
+   Note this counts flits the router ACCEPTED. The 3
+   held back while ready was low were never offered -
+   that is backpressure, not loss.
+
+======================================================
+  checks run : 20
+  errors     : 0
+  ==========  TEST PASSED  ==========
+======================================================
+
+C:/Users/admin/Downloads/ALL PROJECTS REPORTS/fypp1/final/tb/tb_router_top.v:280: $finish called at 1130000 (1ps)

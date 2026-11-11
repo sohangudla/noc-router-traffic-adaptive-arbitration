@@ -1,0 +1,296 @@
+#-----------------------------------------------------------
+# Vivado v2018.2 (64-bit)
+# SW Build 2258646 on Thu Jun 14 20:03:12 MDT 2018
+# IP Build 2256618 on Thu Jun 14 22:10:49 MDT 2018
+# Start of session at: Sat Nov  7 11:09:23 2026
+# Process ID: 15000
+# Current directory: C:/Users/admin/Downloads/ALL PROJECTS REPORTS/fypp1/final/screenshots
+# Command line: vivado.exe -mode batch -nojournal -log logs\check_views_board.log -source vivado_views.tcl -tclargs board
+# Log file: C:/Users/admin/Downloads/ALL PROJECTS REPORTS/fypp1/final/screenshots/logs/check_views_board.log
+# Journal file: 
+#-----------------------------------------------------------
+source vivado_views.tcl
+# set LABEL [lindex $argv 0]
+# set HERE  [file normalize [file dirname [info script]]/..]
+# set DIR   [file join $HERE reports $LABEL]
+# set DCP   [expr {$LABEL eq "board" ? [file join $DIR basys3_top_routed.dcp] : [file join $DIR post_route.dcp]}]
+# open_checkpoint $DCP
+Command: open_checkpoint {C:/Users/admin/Downloads/ALL PROJECTS REPORTS/fypp1/final/reports/board/basys3_top_routed.dcp}
+
+Starting open_checkpoint Task
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.046 . Memory (MB): peak = 224.723 ; gain = 0.000
+INFO: [Netlist 29-17] Analyzing 686 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-479] Netlist was created with Vivado 2018.2
+INFO: [Device 21-403] Loading part xc7a35tcpg236-1
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Timing 38-478] Restoring timing data from binary archive.
+INFO: [Timing 38-479] Binary timing data restore complete.
+INFO: [Project 1-856] Restoring constraints from binary archive.
+INFO: [Constraints 18-5170] The checkpoint was created with non-default parameter values which do not match the current Vivado settings.  Mismatching parameters are:
+  general.maxThreads
+INFO: [Project 1-853] Binary constraint restore complete.
+Reading XDEF placement.
+Reading placer database...
+Reading XDEF routing.
+Read XDEF File: Time (s): cpu = 00:00:01 ; elapsed = 00:00:01 . Memory (MB): peak = 1089.688 ; gain = 0.000
+Restored from archive | CPU: 1.000000 secs | Memory: 0.000000 MB |
+Finished XDEF File Restore: Time (s): cpu = 00:00:01 ; elapsed = 00:00:01 . Memory (MB): peak = 1089.688 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 120 instances were transformed.
+  RAM32M => RAM32M (RAMD32, RAMD32, RAMD32, RAMD32, RAMD32, RAMD32, RAMS32, RAMS32): 120 instances
+
+INFO: [Project 1-604] Checkpoint was created with Vivado v2018.2 (64-bit) build 2258646
+open_checkpoint: Time (s): cpu = 00:00:20 ; elapsed = 00:00:34 . Memory (MB): peak = 1089.688 ; gain = 874.250
+# report_utilization    -name "Utilization - $LABEL"
+WARNING: [Common 17-708] report_utilization: The '-name' option will be ignored because it is only relevant in GUI mode.
+Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.
+------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2018.2 (win64) Build 2258646 Thu Jun 14 20:03:12 MDT 2018
+| Date         : Sat Nov  7 11:10:07 2026
+| Host         : DESKTOP-2FOHBE2 running 64-bit major release  (build 9200)
+| Command      : report_utilization -name {Utilization - board}
+| Design       : basys3_top
+| Device       : 7a35tcpg236-1
+| Design State : Routed
+------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Slice Logic
+1.1 Summary of Registers by Type
+2. Slice Logic Distribution
+3. Memory
+4. DSP
+5. IO and GT Specific
+6. Clocking
+7. Specific Feature
+8. Primitives
+9. Black Boxes
+10. Instantiated Netlists
+
+1. Slice Logic
+--------------
+
++----------------------------+------+-------+-----------+-------+
+|          Site Type         | Used | Fixed | Available | Util% |
++----------------------------+------+-------+-----------+-------+
+| Slice LUTs                 | 5044 |     0 |     20800 | 24.25 |
+|   LUT as Logic             | 4563 |     0 |     20800 | 21.94 |
+|   LUT as Memory            |  481 |     0 |      9600 |  5.01 |
+|     LUT as Distributed RAM |  480 |     0 |           |       |
+|     LUT as Shift Register  |    1 |     0 |           |       |
+| Slice Registers            | 1628 |     0 |     41600 |  3.91 |
+|   Register as Flip Flop    | 1628 |     0 |     41600 |  3.91 |
+|   Register as Latch        |    0 |     0 |     41600 |  0.00 |
+| F7 Muxes                   |    5 |     0 |     16300 |  0.03 |
+| F8 Muxes                   |    0 |     0 |      8150 |  0.00 |
++----------------------------+------+-------+-----------+-------+
+
+
+1.1 Summary of Registers by Type
+--------------------------------
+
++-------+--------------+-------------+--------------+
+| Total | Clock Enable | Synchronous | Asynchronous |
++-------+--------------+-------------+--------------+
+| 0     |            _ |           - |            - |
+| 0     |            _ |           - |          Set |
+| 0     |            _ |           - |        Reset |
+| 0     |            _ |         Set |            - |
+| 0     |            _ |       Reset |            - |
+| 0     |          Yes |           - |            - |
+| 3     |          Yes |           - |          Set |
+| 0     |          Yes |           - |        Reset |
+| 84    |          Yes |         Set |            - |
+| 1541  |          Yes |       Reset |            - |
++-------+--------------+-------------+--------------+
+
+
+2. Slice Logic Distribution
+---------------------------
+
++-------------------------------------------+------+-------+-----------+-------+
+|                 Site Type                 | Used | Fixed | Available | Util% |
++-------------------------------------------+------+-------+-----------+-------+
+| Slice                                     | 1626 |     0 |      8150 | 19.95 |
+|   SLICEL                                  | 1099 |     0 |           |       |
+|   SLICEM                                  |  527 |     0 |           |       |
+| LUT as Logic                              | 4563 |     0 |     20800 | 21.94 |
+|   using O5 output only                    |    0 |       |           |       |
+|   using O6 output only                    | 3518 |       |           |       |
+|   using O5 and O6                         | 1045 |       |           |       |
+| LUT as Memory                             |  481 |     0 |      9600 |  5.01 |
+|   LUT as Distributed RAM                  |  480 |     0 |           |       |
+|     using O5 output only                  |    0 |       |           |       |
+|     using O6 output only                  |    0 |       |           |       |
+|     using O5 and O6                       |  480 |       |           |       |
+|   LUT as Shift Register                   |    1 |     0 |           |       |
+|     using O5 output only                  |    1 |       |           |       |
+|     using O6 output only                  |    0 |       |           |       |
+|     using O5 and O6                       |    0 |       |           |       |
+| LUT Flip Flop Pairs                       |  804 |     0 |     20800 |  3.87 |
+|   fully used LUT-FF pairs                 |  245 |       |           |       |
+|   LUT-FF pairs with one unused LUT output |  513 |       |           |       |
+|   LUT-FF pairs with one unused Flip Flop  |  526 |       |           |       |
+| Unique Control Sets                       |   93 |       |           |       |
++-------------------------------------------+------+-------+-----------+-------+
+* Note: Review the Control Sets Report for more information regarding control sets.
+
+
+3. Memory
+---------
+
++----------------+------+-------+-----------+-------+
+|    Site Type   | Used | Fixed | Available | Util% |
++----------------+------+-------+-----------+-------+
+| Block RAM Tile |    0 |     0 |        50 |  0.00 |
+|   RAMB36/FIFO* |    0 |     0 |        50 |  0.00 |
+|   RAMB18       |    0 |     0 |       100 |  0.00 |
++----------------+------+-------+-----------+-------+
+* Note: Each Block RAM Tile only has one FIFO logic available and therefore can accommodate only one FIFO36E1 or one FIFO18E1. However, if a FIFO18E1 occupies a Block RAM Tile, that tile can still accommodate a RAMB18E1
+
+
+4. DSP
+------
+
++-----------+------+-------+-----------+-------+
+| Site Type | Used | Fixed | Available | Util% |
++-----------+------+-------+-----------+-------+
+| DSPs      |    0 |     0 |        90 |  0.00 |
++-----------+------+-------+-----------+-------+
+
+
+5. IO and GT Specific
+---------------------
+
++-----------------------------+------+-------+-----------+-------+
+|          Site Type          | Used | Fixed | Available | Util% |
++-----------------------------+------+-------+-----------+-------+
+| Bonded IOB                  |   38 |    38 |       106 | 35.85 |
+|   IOB Master Pads           |   17 |       |           |       |
+|   IOB Slave Pads            |   20 |       |           |       |
+| Bonded IPADs                |    0 |     0 |        10 |  0.00 |
+| Bonded OPADs                |    0 |     0 |         4 |  0.00 |
+| PHY_CONTROL                 |    0 |     0 |         5 |  0.00 |
+| PHASER_REF                  |    0 |     0 |         5 |  0.00 |
+| OUT_FIFO                    |    0 |     0 |        20 |  0.00 |
+| IN_FIFO                     |    0 |     0 |        20 |  0.00 |
+| IDELAYCTRL                  |    0 |     0 |         5 |  0.00 |
+| IBUFDS                      |    0 |     0 |       104 |  0.00 |
+| GTPE2_CHANNEL               |    0 |     0 |         2 |  0.00 |
+| PHASER_OUT/PHASER_OUT_PHY   |    0 |     0 |        20 |  0.00 |
+| PHASER_IN/PHASER_IN_PHY     |    0 |     0 |        20 |  0.00 |
+| IDELAYE2/IDELAYE2_FINEDELAY |    0 |     0 |       250 |  0.00 |
+| IBUFDS_GTE2                 |    0 |     0 |         2 |  0.00 |
+| ILOGIC                      |    0 |     0 |       106 |  0.00 |
+| OLOGIC                      |    0 |     0 |       106 |  0.00 |
++-----------------------------+------+-------+-----------+-------+
+
+
+6. Clocking
+-----------
+
++------------+------+-------+-----------+-------+
+|  Site Type | Used | Fixed | Available | Util% |
++------------+------+-------+-----------+-------+
+| BUFGCTRL   |    1 |     0 |        32 |  3.13 |
+| BUFIO      |    0 |     0 |        20 |  0.00 |
+| MMCME2_ADV |    1 |     0 |         5 | 20.00 |
+| PLLE2_ADV  |    0 |     0 |         5 |  0.00 |
+| BUFMRCE    |    0 |     0 |        10 |  0.00 |
+| BUFHCE     |    0 |     0 |        72 |  0.00 |
+| BUFR       |    0 |     0 |        20 |  0.00 |
++------------+------+-------+-----------+-------+
+
+
+7. Specific Feature
+-------------------
+
++-------------+------+-------+-----------+-------+
+|  Site Type  | Used | Fixed | Available | Util% |
++-------------+------+-------+-----------+-------+
+| BSCANE2     |    0 |     0 |         4 |  0.00 |
+| CAPTUREE2   |    0 |     0 |         1 |  0.00 |
+| DNA_PORT    |    0 |     0 |         1 |  0.00 |
+| EFUSE_USR   |    0 |     0 |         1 |  0.00 |
+| FRAME_ECCE2 |    0 |     0 |         1 |  0.00 |
+| ICAPE2      |    0 |     0 |         2 |  0.00 |
+| PCIE_2_1    |    0 |     0 |         1 |  0.00 |
+| STARTUPE2   |    0 |     0 |         1 |  0.00 |
+| XADC        |    0 |     0 |         1 |  0.00 |
++-------------+------+-------+-----------+-------+
+
+
+8. Primitives
+-------------
+
++------------+------+---------------------+
+|  Ref Name  | Used | Functional Category |
++------------+------+---------------------+
+| LUT6       | 2344 |                 LUT |
+| FDRE       | 1541 |        Flop & Latch |
+| LUT4       | 1117 |                 LUT |
+| LUT5       | 1075 |                 LUT |
+| RAMD32     |  720 |  Distributed Memory |
+| LUT2       |  629 |                 LUT |
+| CARRY4     |  550 |          CarryLogic |
+| LUT3       |  379 |                 LUT |
+| RAMS32     |  240 |  Distributed Memory |
+| FDSE       |   84 |        Flop & Latch |
+| LUT1       |   64 |                 LUT |
+| OBUF       |   28 |                  IO |
+| IBUF       |   10 |                  IO |
+| MUXF7      |    5 |               MuxFx |
+| FDPE       |    3 |        Flop & Latch |
+| SRL16E     |    1 |  Distributed Memory |
+| MMCME2_ADV |    1 |               Clock |
+| BUFG       |    1 |               Clock |
++------------+------+---------------------+
+
+
+9. Black Boxes
+--------------
+
++----------+------+
+| Ref Name | Used |
++----------+------+
+
+
+10. Instantiated Netlists
+-------------------------
+
++----------+------+
+| Ref Name | Used |
++----------+------+
+
+
+report_utilization: Time (s): cpu = 00:00:01 ; elapsed = 00:00:02 . Memory (MB): peak = 1101.617 ; gain = 11.930
+# report_timing_summary -name "Timing - $LABEL" -max_paths 10
+WARNING: [Common 17-708] report_timing_summary: The '-name' option will be ignored because it is only relevant in GUI mode.
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -1, Delay Type: min_max.
+INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum of 2 CPUs
+# set SAIF [file join $DIR power activity.saif]
+# if {$LABEL ne "board" && [file exists $SAIF]} {
+#     #  same settings as the reported power estimate (scripts/power_vivado.tcl)
+#     create_clock -name clk -period 20.000 [get_ports clk]
+#     read_saif -strip_path tb_power/dut $SAIF
+# }
+# set_units -power mW
+# report_power -name "Power - $LABEL"
+Command: report_power -name {Power - board}
+WARNING: [Common 17-708] report_power: The '-name' option will be ignored because it is only relevant in GUI mode.
+Running Vector-less Activity Propagation...
+
+Finished Running Vector-less Activity Propagation
+0 Infos, 1 Warnings, 0 Critical Warnings and 0 Errors encountered.
+report_power completed successfully
+# if {$LABEL ne "board" && [info commands show_schematic] ne ""} {
+#     catch { show_schematic [get_cells -filter {IS_PRIMITIVE == 0}] }
+# }
+# puts "VIEWS READY: device / utilization / timing / power tabs for $LABEL"
+VIEWS READY: device / utilization / timing / power tabs for board
+INFO: [Common 17-206] Exiting Vivado at Sat Nov  7 11:10:14 2026...

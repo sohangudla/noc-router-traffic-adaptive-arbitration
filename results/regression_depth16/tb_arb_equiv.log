@@ -1,0 +1,13 @@
+
+==========================================================
+  tb_arb_equiv : pairwise arbiters vs original serial ones
+  200000 random cycles
+==========================================================
+  cycles with a grant: 193755
+
+==========================================================
+  checks run : 800000
+  errors     : 0
+  ==========  TEST PASSED  ==========
+==========================================================
+C:/Users/admin/Downloads/ALL PROJECTS REPORTS/fypp1/final/tb/tb_arb_equiv.v:129: $finish called at 2000021000 (1ps)

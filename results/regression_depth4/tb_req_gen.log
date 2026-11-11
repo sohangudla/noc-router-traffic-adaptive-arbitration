@@ -1,0 +1,98 @@
+
+==================================================
+  tb_req_gen : request matrix generator
+==================================================
+
+  E 1 : in0->E  in1->E  in2->N  in3->L  in4->W
+  valid = 11111   (port 4..0)
+
+                    OUTPUT PORT
+                N    S    E    W    L
+             -------------------------
+   in 0 (N)  |   .    .    1    .    . 
+   in 1 (S)  |   .    .    1    .    . 
+   in 2 (E)  |   1    .    .    .    . 
+   in 3 (W)  |   .    .    .    .    1 
+   in 4 (L)  |   .    .    .    1    . 
+             -------------------------
+   contention |   1    0    2    1    1 
+
+   request_matrix = 25'b0100010000000010010000100
+   note: two inputs want EAST, so EAST contention = 2
+
+  E 2 : same directions, only input 0 is valid
+  valid = 00001   (port 4..0)
+
+                    OUTPUT PORT
+                N    S    E    W    L
+             -------------------------
+   in 0 (N)  |   .    .    1    .    . 
+   in 1 (S)  |   .    .    .    .    . 
+   in 2 (E)  |   .    .    .    .    . 
+   in 3 (W)  |   .    .    .    .    . 
+   in 4 (L)  |   .    .    .    .    . 
+             -------------------------
+   contention |   0    0    1    0    0 
+
+   request_matrix = 25'b0000000000000000000000100
+   note: an empty buffer must not request anything
+
+  CASE 3 : no port valid - idle router
+  valid = 00000   (port 4..0)
+
+                    OUTPUT PORT
+                N    S    E    W    L
+             -------------------------
+   in 0 (N)  |   .    .    .    .    . 
+   in 1 (S)  |   .    .    .    .    . 
+   in 2 (E)  |   .    .    .    .    . 
+   in 3 (W)  |   .    .    .    .    . 
+   in 4 (L)  |   .    .    .    .    . 
+             -------------------------
+   contention |   0    0    0    0    0 
+
+   request_matrix = 25'b0000000000000000000000000
+
+   4 : worst case - all five inputs want NORTH
+  valid = 11111   (port 4..0)
+
+                    OUTPUT PORT
+                N    S    E    W    L
+             -------------------------
+   in 0 (N)  |   1    .    .    .    . 
+   in 1 (S)  |   1    .    .    .    . 
+   in 2 (E)  |   1    .    .    .    . 
+   in 3 (W)  |   1    .    .    .    . 
+   in 4 (L)  |   1    .    .    .    . 
+             -------------------------
+   contention |   5    0    0    0    0 
+
+   request_matrix = 25'b0000100001000010000100001
+   note: contention = 5. This is the case the HIGH-traffic
+         arbitration mode exists to handle.
+
+  ntion - every input wants a different output
+  valid = 11111   (port 4..0)
+
+                    OUTPUT PORT
+                N    S    E    W    L
+             -------------------------
+   in 0 (N)  |   1    .    .    .    . 
+   in 1 (S)  |   .    1    .    .    . 
+   in 2 (E)  |   .    .    1    .    . 
+   in 3 (W)  |   .    .    .    1    . 
+   in 4 (L)  |   .    .    .    .    1 
+             -------------------------
+   contention |   1    1    1    1    1 
+
+   request_matrix = 25'b1000001000001000001000001
+   note: all five can be granted in the SAME cycle.
+         This is why the crossbar is 5 x 5.
+
+==================================================
+  checks run : 21
+  errors     : 0
+  ==========  TEST PASSED  ==========
+==================================================
+
+C:/Users/admin/Downloads/ALL PROJECTS REPORTS/fypp1/final/tb/tb_req_gen.v:179: $finish called at 5000 (1ps)

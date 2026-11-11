@@ -1,0 +1,8 @@
+
+========== tb_fifo_ce : DATA_W=32 DEPTH=16 ==========
+
+  checks run : 122
+  errors     : 0
+==========  TEST PASSED  ==========
+
+C:/Users/admin/Downloads/ALL PROJECTS REPORTS/fypp1/final/tb/tb_fifo_ce.v:301: $finish called at 2695000 (1ps)

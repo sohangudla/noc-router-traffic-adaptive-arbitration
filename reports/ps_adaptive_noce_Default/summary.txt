@@ -1,0 +1,3 @@
+label=adaptive_noce directive=Default FORCE_RR=0 USE_CE=0 period_ns=10.0 same_synth_netlist=1
+slice_luts=2164 ffs=395 slices=719
+wns_ns=-0.563 fmax_mhz=94.7 logic_levels=9 logic_ns=2.328 route_ns=7.722

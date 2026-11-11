@@ -1,0 +1,4 @@
+220 runs, 4 in parallel
+INVALID RUN: w8_main_seed-2_pattern-1_load-20_pktlen-1
+INVALID RUN: w8_main_seed-2_pattern-1_load-15_pktlen-1
+INVALID RUN: w8_main_seed-2_pattern-0_load-50_pktlen-1

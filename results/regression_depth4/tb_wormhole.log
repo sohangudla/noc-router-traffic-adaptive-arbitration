@@ -1,0 +1,15 @@
+
+==========================================================
+  tb_wormhole : multi-flit packets, adaptive and baseline
+==========================================================
+  A (directed)  adaptive: 12 flits sent, 12 delivered, 0 packets incomplete
+  A (directed)  baseline: 12 flits sent, 12 delivered, 0 packets incomplete
+  B (random)   adaptive: 3853 flits sent, 3853 delivered, 0 packets incomplete
+  B (random)   baseline: 3853 flits sent, 3853 delivered, 0 packets incomplete
+
+==========================================================
+  checks run : 27776
+  errors     : 0
+  ==========  TEST PASSED  ==========
+==========================================================
+C:/Users/admin/Downloads/ALL PROJECTS REPORTS/fypp1/final/tb/tb_wormhole.v:270: $finish called at 50615000 (1ps)

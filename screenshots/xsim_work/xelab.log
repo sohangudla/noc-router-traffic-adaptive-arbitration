@@ -1,0 +1,14 @@
+Vivado Simulator 2018.2
+Copyright 1986-1999, 2001-2018 Xilinx, Inc. All Rights Reserved.
+Running: C:/Xilinx/Vivado/2018.2/bin/unwrapped/win64.o/xelab.exe -debug typical tb_fifo_ce -s tb_fifo_ce_snap 
+Multi-threading is on. Using 14 slave threads.
+Starting static elaboration
+WARNING: [VRFC 10-1770] port head_flit remains unconnected for this instance [C:/Users/admin/Downloads/ALL PROJECTS REPORTS/fypp1/final/tb/tb_fifo_ce.v:60]
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module work.fifo_ce_default
+Compiling module work.fifo_ce(USE_CE=0)
+Compiling module work.tb_fifo_ce
+Built simulation snapshot tb_fifo_ce_snap

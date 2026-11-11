@@ -1,0 +1,3 @@
+label=baseline_noce directive=AltSpreadLogic_high FORCE_RR=1 USE_CE=0 period_ns=10.0 same_synth_netlist=1
+slice_luts=1191 ffs=385 slices=344
+wns_ns=0.383 fmax_mhz=104.0 logic_levels=7 logic_ns=1.920 route_ns=7.408

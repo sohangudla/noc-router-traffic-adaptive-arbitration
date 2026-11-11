@@ -1,0 +1,17 @@
+
+==========================================================
+  tb_basys3 : on-chip traffic generators and checkers
+==========================================================
+  sw=0000100  load  4/16  uniform  1-flit         : delivered adaptive 12368, baseline 12368   leds 00000000
+  sw=0010011  load  3/16  hotspot  1-flit         : delivered adaptive 9244, baseline 9244   leds 00000000
+  sw=0100101  load  5/16  uniform  4-flit         : delivered adaptive 8185, baseline 8185   leds 00000000
+  sw=1110010  load  2/16  hotspot  4-flit  stalls : delivered adaptive 3167, baseline 3167   leds 00000001
+  sw=1110101  load  5/16  hotspot  4-flit  stalls : delivered adaptive 8039, baseline 8027   leds 11000001
+  sw=1001111  load 15/16  uniform  1-flit  stalls : delivered adaptive 15035, baseline 14948   leds 11000010
+
+==========================================================
+  checks run : 28
+  errors     : 0
+  ==========  TEST PASSED  ==========
+==========================================================
+C:/Users/admin/Downloads/ALL PROJECTS REPORTS/fypp1/final/tb/tb_basys3.v:86: $finish called at 2417995000 (1ps)

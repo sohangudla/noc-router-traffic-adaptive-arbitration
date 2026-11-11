@@ -1,0 +1,5 @@
+label=rb_adaptive FORCE_RR=0 USE_CE=1 part=xc7a35tcpg236-1 period_ns=10.0 mode=out_of_context stage=post_route defines=
+slice_luts=2164 lut_as_logic=2044 lutram=120 ffs=394 slices=706
+wns_ns=-0.807 fmax_mhz=92.5 logic_levels=10 logic_ns=3.158 route_ns=7.136
+worst_path=gp[0].u_fifo/cnt_reg[2]/C -> u_mon/wait_cnt_reg[0][0]/R
+vectorless_total_power_w= (default activity, NOT a measurement)

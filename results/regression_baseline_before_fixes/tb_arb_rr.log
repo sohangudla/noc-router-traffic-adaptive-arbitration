@@ -1,0 +1,56 @@
+
+==================================================
+  tb_arb_rr : round-robin arbitration, one output
+==================================================
+
+  A lone requester always wins, whatever the pointer:
+    req=00001  ->  grant=00001   (ptr was 0)
+    req=00010  ->  grant=00010   (ptr was 1)
+    req=00100  ->  grant=00100   (ptr was 2)
+    req=01000  ->  grant=01000   (ptr was 3)
+    req=10000  ->  grant=10000   (ptr was 4)
+
+  All five requesting every cycle - priority must rotate:
+    cycle  0   ptr=1   grant=00010   -> port 1
+    cycle  1   ptr=2   grant=00100   -> port 2
+    cycle  2   ptr=3   grant=01000   -> port 3
+    cycle  3   ptr=4   grant=10000   -> port 4
+    cycle  4   ptr=0   grant=00001   -> port 0
+    cycle  5   ptr=1   grant=00010   -> port 1
+    cycle  6   ptr=2   grant=00100   -> port 2
+    cycle  7   ptr=3   grant=01000   -> port 3
+    cycle  8   ptr=4   grant=10000   -> port 4
+    cycle  9   ptr=0   grant=00001   -> port 0
+
+  Non-requesters are skipped, and the search wraps:
+    ptr=0  req=10100  -> port 2
+    ptr=3  req=10100  -> port 4
+    ptr=0  req=10100  -> port 2
+
+  The pointer only moves when update_en is high:
+    after 3 cycles with update_en=0, ptr=0
+    after 1 cycle with update_en=1, ptr=1
+
+  Fairness: 100 cycles with all five requesting
+
+    port | times served
+    -----+-------------
+      0  |     20
+      1  |     20
+      2  |     20
+      3  |     20
+      4  |     20
+
+    Equal service with no traffic information at all.
+    That is why round-robin is a hard baseline, not a strawman.
+
+  Starvation freedom: port 3 asks while 0,1,2 also ask
+    port 3 served 10 times in 40 cycles (never starved)
+
+==================================================
+  checks run : 65
+  errors     : 0
+  ==========  TEST PASSED  ==========
+==================================================
+
+C:/Users/admin/Downloads/ALL PROJECTS REPORTS/fypp1/final/tb/tb_arb_rr.v:230: $finish called at 1725000 (1ps)

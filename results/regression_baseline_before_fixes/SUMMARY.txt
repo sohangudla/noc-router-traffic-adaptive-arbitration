@@ -1,0 +1,32 @@
+B058 regression  2026-10-30 22:31:21
+simulator: Icarus Verilog version 14.0 (devel) (s20260301-476-g1a23d1ffd-dirty)
+rtl md5:
+d8d608cc908811fb33adbaed6cb001b7 *arb_age.v
+0e85829eb97605621ff5a84156fa9f08 *arb_occ.v
+392920e8c9f942d2f58b48f568c828c3 *arb_rr.v
+0f16342b61c6ec8523e18f624d061937 *arb_select.v
+49ebc90e526738127cc33508d55fdf64 *classifier.v
+cffb5c289e782868601c6fbd55fd32b1 *crossbar.v
+9c4724052b8831e61dfa1f3f5ddfd918 *fifo_ce.v
+e5a741e22393ce3dd3f2258f4732738f *port_route.v
+092a28ff4dbb0ceb160b8c0a7ef5268e *req_gen.v
+f00d33325f34e7cc6dbaa2a9bf804759 *router_top.v
+a74a86294864fd644bf84dfd2d609794 *traffic_monitor.v
+5291604bebbfd580315e75192fd1ed14 *xy_route.v
+51ca695f8419696514b3b28990e0fe8e *params.vh
+
+tb_fifo_ce           PASS      80 checks
+tb_xy_route          PASS     258 checks
+tb_port_route        PASS       8 checks
+tb_req_gen           PASS      21 checks
+tb_traffic_monitor   PASS      23 checks
+tb_arb_rr            PASS      65 checks
+tb_arb_adaptive      PASS      19 checks
+tb_arb_select        PASS      26 checks
+tb_crossbar          PASS      63 checks
+tb_ctrl_chain        PASS      13 checks
+tb_router_top        PASS      19 checks
+
+passed : 11 of 11
+failed : 0
+checks : 595 (in passing testbenches)

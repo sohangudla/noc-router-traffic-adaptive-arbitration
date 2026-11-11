@@ -1,0 +1,8 @@
+
+==========================================================
+  tb_monitor_norm : occupancy normalisation, DEPTH = 8
+==========================================================
+  checks run : 45
+  errors     : 0
+  ==========  TEST PASSED  ==========
+C:/Users/admin/Downloads/ALL PROJECTS REPORTS/fypp1/final/tb/tb_monitor_norm.v:67: $finish called at 60000 (1ps)

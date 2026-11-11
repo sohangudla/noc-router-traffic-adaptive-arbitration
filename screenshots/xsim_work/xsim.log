@@ -1,0 +1,38 @@
+#-----------------------------------------------------------
+# xsim v2018.2 (64-bit)
+# SW Build 2258646 on Thu Jun 14 20:03:12 MDT 2018
+# IP Build 2256618 on Thu Jun 14 22:10:49 MDT 2018
+# Start of session at: Sat Nov  7 11:08:17 2026
+# Process ID: 2228
+# Current directory: C:/Users/admin/Downloads/ALL PROJECTS REPORTS/fypp1/final/screenshots/xsim_work
+# Command line: xsim.exe -mode tcl -source {xsim.dir/tb_fifo_ce_snap/xsim_script.tcl}
+# Log file: C:/Users/admin/Downloads/ALL PROJECTS REPORTS/fypp1/final/screenshots/xsim_work/xsim.log
+# Journal file: C:/Users/admin/Downloads/ALL PROJECTS REPORTS/fypp1/final/screenshots/xsim_work\xsim.jou
+#-----------------------------------------------------------
+source xsim.dir/tb_fifo_ce_snap/xsim_script.tcl
+# xsim {tb_fifo_ce_snap} -autoloadwcfg -tclbatch {check_fifo.tcl}
+Vivado Simulator 2018.2
+Time resolution is 1 ps
+source check_fifo.tcl
+## log_wave /tb_fifo_ce/dut/clk
+## log_wave /tb_fifo_ce/dut/wr_en
+## log_wave /tb_fifo_ce/dut/rd_en
+## log_wave /tb_fifo_ce/dut/din
+## log_wave /tb_fifo_ce/dut/wptr
+## log_wave /tb_fifo_ce/dut/rptr
+## log_wave /tb_fifo_ce/dut/cnt
+## log_wave /tb_fifo_ce/dut/full
+## log_wave /tb_fifo_ce/dut/empty
+## log_wave /tb_fifo_ce/dut/dout
+## log_wave /tb_fifo_ce/dut/ce_active
+## run all
+
+========== tb_fifo_ce : DATA_W=32 DEPTH=8 ==========
+
+  checks run : 80
+  errors     : 0
+==========  TEST PASSED  ==========
+
+$finish called at time : 1655 ns : File "C:/Users/admin/Downloads/ALL PROJECTS REPORTS/fypp1/final/tb/tb_fifo_ce.v" Line 301
+## quit
+INFO: [Common 17-206] Exiting xsim at Sat Nov  7 11:08:21 2026...

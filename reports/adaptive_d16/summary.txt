@@ -1,0 +1,5 @@
+label=adaptive_d16 FORCE_RR=0 USE_CE=1 part=xc7a35tcpg236-1 period_ns=10.0 mode=out_of_context stage=post_route defines=FIFO_DEPTH=16,PTR_W=4,CNT_W=5
+slice_luts=2253 lut_as_logic=2133 lutram=120 ffs=418 slices=735
+wns_ns=-0.829 fmax_mhz=92.3 logic_levels=9 logic_ns=1.870 route_ns=8.670
+worst_path=gp[1].u_fifo/rptr_reg[2]/C -> gp[2].u_fifo/cnt_reg[4]/CE
+vectorless_total_power_w= (default activity, NOT a measurement)

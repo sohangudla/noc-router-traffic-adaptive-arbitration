@@ -1,0 +1,115 @@
+
+==================================================
+  tb_traffic_monitor : sensing and classification
+==================================================
+
+  SCENARIO 1 : idle router - nothing buffered, nothing requested
+   port |  occ  wait  cont | score | starved
+   -----+------------------+-------+--------
+     0  |   0     0    0   |    0  |    0
+     1  |   0     0    0   |    0  |    0
+     2  |   0     0    0   |    0  |    0
+     3  |   0     0    0   |    0  |    0
+     4  |   0     0    0   |    0  |    0
+   -----+------------------+-------+--------
+   aggregate score = 0   ->  class = LOW
+   (mean would be 0 -> LOW)
+   note: LOW selects plain round-robin - cheapest policy,
+         and with no contention there is nothing to exploit.
+
+  SCENARIO 2 : light traffic - two ports active, no contention
+   port |  occ  wait  cont | score | starved
+   -----+------------------+-------+--------
+     0  |   2     0    1   |   67  |    0
+     1  |   2     0    0   |   48  |    0
+     2  |   0     1    1   |   19  |    0
+     3  |   1     0    0   |   24  |    0
+     4  |   0     0    0   |    0  |    0
+   -----+------------------+-------+--------
+   aggregate score = 67   ->  class = MEDIUM
+   (mean would be 31 -> LOW)
+  FAIL  light traffic stays LOW
+
+  SCENARIO 3 : one full, starving port among four idle ones
+   port |  occ  wait  cont | score | starved
+   -----+------------------+-------+--------
+     0  |   0    80    1   |   39  |    0
+     1  |   1     0    0   |   24  |    0
+     2  |   0     0    0   |    0  |    0
+     3  |   0     0    0   |    0  |    0
+     4  |   0     0    0   |    0  |    0
+   -----+------------------+-------+--------
+   aggregate score = 39   ->  class = LOW
+   (mean would be 12 -> LOW)
+  FAIL  maximum aggregation reaches HIGH
+   note: MAX sees the hot port and selects HIGH.
+         The MEAN line above shows LOW - it averages the
+         one port in trouble against four empty ones.
+         Backpressure starts at ONE port, not the average.
+
+  SCENARIO 4 : congested - all buffers full, all want NORTH
+   port |  occ  wait  cont | score | starved
+   -----+------------------+-------+--------
+     0  |   0     4    5   |   96  |    0
+     1  |   1     4    5   |  120  |    0
+     2  |   2     4    5   |  144  |    0
+     3  |   4     4    5   |  192  |    0
+     4  |   0     4    5   |   96  |    0
+   -----+------------------+-------+--------
+   aggregate score = 192   ->  class = HIGH
+   (mean would be 129 -> HIGH)
+   note: HIGH selects age + congestion weighting.
+
+  SCENARIO 5a : port 0 denied for 50 cycles - score alone
+   port |  occ  wait  cont | score | starved
+   -----+------------------+-------+--------
+     0  |   1    50    1   |   55  |    0
+     1  |   0     0    0   |    0  |    0
+     2  |   0     0    0   |    0  |    0
+     3  |   0     0    0   |    0  |    0
+     4  |   0     0    0   |    0  |    0
+   -----+------------------+-------+--------
+   aggregate score = 55   ->  class = LOW
+   (mean would be 11 -> LOW)
+   note: buffer nearly empty, no contention, so the weighted
+         score stays low no matter how long it waits.
+
+  SCENARIO 5b : the same port past WAIT_PANIC
+   port |  occ  wait  cont | score | starved
+   -----+------------------+-------+--------
+     0  |   1   250    1   |  105  |    1
+     1  |   0     0    0   |    0  |    0
+     2  |   0     0    0   |    0  |    0
+     3  |   0     0    0   |    0  |    0
+     4  |   0     0    0   |    0  |    0
+   -----+------------------+-------+--------
+   aggregate score = 105   ->  class = HIGH   (STARVATION OVERRIDE)
+   (mean would be 21 -> LOW)
+   note: THIS is the fairness guarantee. The score is a
+         performance heuristic and can be outvoted; the
+         override cannot. HIGH is the age-weighted policy,
+         so the starved port now wins the arbitration.
+
+  SCENARIO 6 : wait counter still 255 after 40 more cycles
+   note: a wrapping counter would turn the oldest packet
+         in the router into the youngest.
+
+  SCENARIO 7 : port 0 finally granted - counter and flag clear
+   port |  occ  wait  cont | score | starved
+   -----+------------------+-------+--------
+     0  |   1     1    1   |   43  |    0
+     1  |   0     0    0   |    0  |    0
+     2  |   0     0    0   |    0  |    0
+     3  |   0     0    0   |    0  |    0
+     4  |   0     0    0   |    0  |    0
+   -----+------------------+-------+--------
+   aggregate score = 43   ->  class = LOW
+   (mean would be 8 -> LOW)
+
+==================================================
+  checks run : 23
+  errors     : 2
+  ==========  TEST FAILED  ==========
+==================================================
+
+C:/Users/admin/Downloads/ALL PROJECTS REPORTS/fypp1/final/tb/tb_traffic_monitor.v:260: $finish called at 4230000 (1ps)

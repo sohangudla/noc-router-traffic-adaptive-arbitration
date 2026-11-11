@@ -1,0 +1,3 @@
+label=adaptive directive=Default FORCE_RR=0 USE_CE=1 period_ns=10.0 same_synth_netlist=1
+slice_luts=2164 ffs=394 slices=706
+wns_ns=-0.807 fmax_mhz=92.5 logic_levels=10 logic_ns=3.158 route_ns=7.136

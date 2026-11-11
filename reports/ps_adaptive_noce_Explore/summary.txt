@@ -1,0 +1,3 @@
+label=adaptive_noce directive=Explore FORCE_RR=0 USE_CE=0 period_ns=10.0 same_synth_netlist=1
+slice_luts=2160 ffs=401 slices=717
+wns_ns=-0.486 fmax_mhz=95.4 logic_levels=11 logic_ns=3.290 route_ns=6.683

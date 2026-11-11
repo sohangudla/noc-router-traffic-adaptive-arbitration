@@ -1,0 +1,12 @@
+
+==========================================================
+  tb_monitor_pipe : pipelined score == earlier comb score
+==========================================================
+  score comparisons made : 11996
+
+==========================================================
+  checks run : 31996
+  errors     : 0
+  ==========  TEST PASSED  ==========
+==========================================================
+C:/Users/admin/Downloads/ALL PROJECTS REPORTS/fypp1/final/tb/tb_monitor_pipe.v:97: $finish called at 200021000 (1ps)

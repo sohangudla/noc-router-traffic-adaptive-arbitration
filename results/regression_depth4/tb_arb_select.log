@@ -1,0 +1,43 @@
+
+==================================================
+  tb_arb_select : policy selection, shared pointer
+==================================================
+
+  Identical inputs, class changed underneath:
+    req=00111  occupancy=[1,8,1,-,-]  waiting=[0,0,250,-,-]
+
+    class=LOW     -> round-robin  -> port 0
+    class=MEDIUM  -> occupancy-aware  -> port 0
+  FAIL  t=22000  occupancy-aware takes the fullest buffer
+        class=1 req=00111 grant=00001 ptr=0
+    class=HIGH    -> age+congestion  -> port 2
+
+   note: the grant follows the class with no transient.
+         All three arbiters computed in parallel; the
+         class only chooses which answer is used.
+  Unused class 2'b11 falls back to age+congestion - the policy that
+  cannot starve a port. Degrade to fair, not to unfair.
+
+  The shared pointer advances past the winner in every mode:
+    cycle 0  class=round-robin    ptr=1  -> port 1
+    cycle 1  class=occupancy-aware ptr=2  -> port 2
+    cycle 2  class=age+congestion ptr=3  -> port 3
+    cycle 3  class=round-robin    ptr=4  -> port 4
+    cycle 4  class=occupancy-aware ptr=0  -> port 0
+    cycle 5  class=age+congestion ptr=1  -> port 1
+    cycle 6  class=round-robin    ptr=2  -> port 2
+    cycle 7  class=occupancy-aware ptr=3  -> port 3
+    cycle 8  class=age+congestion ptr=4  -> port 4
+
+   note: the pointer keeps rotating cleanly even though the
+         policy changes every single cycle. That is the
+         shared-pointer design working - three separate
+         pointers would have drifted apart by now.
+
+==================================================
+  checks run : 26
+  errors     : 1
+  ==========  TEST FAILED  ==========
+==================================================
+
+C:/Users/admin/Downloads/ALL PROJECTS REPORTS/fypp1/final/tb/tb_arb_select.v:216: $finish called at 180000 (1ps)

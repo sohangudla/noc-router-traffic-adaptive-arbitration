@@ -1,0 +1,51 @@
+
+==================================================
+  tb_crossbar : 5 x 5 switch fabric
+==================================================
+
+  SCENARIO 1 : Local -> East, one connection only
+   output | valid |   data    | came from
+   -------+-------+-----------+----------
+     N    |   0   |    ----   |    -
+     S    |   0   |    ----   |    -
+     E    |   1   | 55555555  |  input L
+     W    |   0   |    ----   |    -
+     L    |   0   |    ----   |    -
+   note: the other four outputs carry nothing. One grant,
+         one connection - the crossbar decided nothing.
+
+  SCENARIO 2 : five flits crossing in the SAME cycle
+   output | valid |   data    | came from
+   -------+-------+-----------+----------
+     N    |   1   | 22222222  |  input S
+     S    |   1   | 11111111  |  input N
+     E    |   1   | 55555555  |  input L
+     W    |   1   | 33333333  |  input E
+     L    |   1   | 44444444  |  input W
+   note: THIS is why the fabric is 5 x 5. Five transfers
+         in one cycle, no contention, nothing serialised.
+
+  SCENARIO 3 : no grants - the fabric passes nothing
+
+  SCENARIO 4 : one input fanned out to three outputs
+   output | valid |   data    | came from
+   -------+-------+-----------+----------
+     N    |   0   |    ----   |    -
+     S    |   1   | 11111111  |  input N
+     E    |   1   | 11111111  |  input N
+     W    |   1   | 11111111  |  input N
+     L    |   0   |    ----   |    -
+   note: the arbiter never produces this - each input has
+         one destination - but the fabric does not forbid
+         it. The one-flit-per-output rule is what matters.
+
+  Exhaustive: all 25 input-to-output paths, one at a time
+    all 25 paths verified
+
+==================================================
+  checks run : 63
+  errors     : 0
+  ==========  TEST PASSED  ==========
+==================================================
+
+C:/Users/admin/Downloads/ALL PROJECTS REPORTS/fypp1/final/tb/tb_crossbar.v:174: $finish called at 29000 (1ps)

@@ -1,0 +1,5 @@
+label=baseline FORCE_RR=1 USE_CE=1 part=xc7a35tcpg236-1 period_ns=10.0 mode=out_of_context stage=post_route
+slice_luts=1204 lut_as_logic=1084 lutram=120 ffs=330 slices=341
+wns_ns=0.215 fmax_mhz=102.2 logic_levels=7 logic_ns=1.788 route_ns=7.484
+worst_path=gp[2].u_fifo/rptr_reg[0]/C -> u_mon/wait_cnt_reg[2][0]/R
+vectorless_total_power_w= (default activity, NOT a measurement)

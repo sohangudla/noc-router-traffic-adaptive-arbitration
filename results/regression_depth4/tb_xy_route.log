@@ -1,0 +1,8 @@
+
+========== tb_xy_route : exhaustive 4x4 mesh ==========
+
+  checks run : 258
+  errors     : 0
+==========  TEST PASSED  ==========
+
+C:/Users/admin/Downloads/ALL PROJECTS REPORTS/fypp1/final/tb/tb_xy_route.v:92: $finish called at 258000 (1ps)
